@@ -2,11 +2,14 @@ import pandas as pd
 import numpy as np
 from sklearn.datasets import fetch_openml
 from sklearn.model_selection import train_test_split
-import os
 import json
 import hashlib
+from pathlib import Path
 
-NAME = "bank"
+# Write to <repo>/data no matter which directory the script is run from
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+NAME = "bank_marketing"
 OPENML_ID = 1461
 SEED = 332
 
@@ -83,8 +86,8 @@ clean_df = X_scaled.copy()
 clean_df['y'] = y
 
 # Save Clean CSV
-os.makedirs("data", exist_ok=True)
-csv_path = f"data/{NAME}_clean.csv"
+DATA_DIR.mkdir(exist_ok=True)
+csv_path = DATA_DIR / f"{NAME}_clean.csv"
 clean_df.to_csv(csv_path, index=False)
 
 # 5. Save the stratified 70/30 split (computed right after target encoding)
@@ -97,7 +100,7 @@ split_data = {
     "test_indices": test_idx.tolist()
 }
 
-with open(f"data/{NAME}_split.json", "w") as f:
+with open(DATA_DIR / f"{NAME}_split.json", "w") as f:
     json.dump(split_data, f)
 
 print("=" * 60)

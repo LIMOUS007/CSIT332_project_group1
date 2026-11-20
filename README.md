@@ -108,8 +108,9 @@ Folders for source code, tests and results will be added once that work starts.
 ```bash
 git clone https://github.com/LIMOUS007/CSIT332_project_group1.git
 cd CSIT332_project_group1
-conda create -n ml-project python=3.13 numpy pandas scikit-learn openml openpyxl -c conda-forge
+conda create -n ml-project python=3.11 -c conda-forge
 conda activate ml-project
+pip install -r requirements.txt openpyxl
 ```
 
 OpenML downloads are cached locally by the `openml` package.
@@ -119,18 +120,29 @@ Regenerate a prepared dataset (writes `data/<name>_clean.csv` and
 
 ```bash
 python prep/prepare_adult.py
-python prep/prepare_diabetes.py
+python prep/prepare_diabetes130.py
 python prep/prepare_kick.py
-python prep/prepare_bank.py
+python prep/prepare_bank_marketing.py
 python prep/prepare_covertype.py
+# Week 3
+python prep/prepare_porto_seguro.py
+python prep/prepare_aps_failure.py
+python prep/prepare_miniboone.py
+python prep/prepare_nomao.py
+python prep/prepare_higgs.py
 ```
+
+[`manifest.csv`](manifest.csv) is the hand-over to Component B: one row per
+prepared dataset with its `dataset_id`, script, source, final shape,
+prevalence, split file and seed, the MD5 of the clean CSV, and who prepared it.
+A rerun should reproduce that MD5 exactly.
 
 ## Reproducibility
 
-Python version: 3.13
-
-Environment: conda (per course instructions). An `environment.yml` with pinned
-versions will be added once the project dependencies are settled.
+The MD5s in `manifest.csv` were produced with Python 3.11.9 on Windows 11 and
+the exact package versions in [`requirements.txt`](requirements.txt)
+(`pip install -r requirements.txt`). Other pandas / numpy versions can format
+floats differently and change the MD5 even when the data is the same.
 
 ## Status
 
@@ -139,7 +151,9 @@ Current stage: **Data preparation (Week 2)**
 - [x] 20 candidate datasets profiled and recorded in the dataset register
 - [ ] Register extended toward ~40 datasets varied in imbalance, dimensionality and separability
 - [ ] Pre-registration of truth-arm thresholds
-- [ ] Frozen 70 / 30 split per dataset — 5 done (Adult, Diabetes, Kick, Bank, Covertype; see
-      [`docs/cleaning_decisions.md`](docs/cleaning_decisions.md))
+- [ ] Frozen 70 / 30 split per dataset — 10 done (Week 2: Adult, Diabetes 130, Kick,
+      Bank Marketing, Covertype; Week 3: Porto Seguro, APS Failure, MiniBooNE, Nomao,
+      Higgs; see [`docs/cleaning_decisions.md`](docs/cleaning_decisions.md))
+- [x] Hand-over manifest for Component B ([`manifest.csv`](manifest.csv))
 - [ ] Subsample generator (`dataset_id`, `n_sub`, `replicate_id`)
 - [ ] Truth arm run + learning-curve check

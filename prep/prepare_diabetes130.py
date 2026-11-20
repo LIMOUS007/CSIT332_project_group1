@@ -1,6 +1,6 @@
 """
-prepare_diabetes.py
-===================
+prepare_diabetes130.py
+======================
 CSIT332 Week 2 - Data Preparation Pipeline
 Dataset : Diabetes 130-US Hospitals  (OpenML ID 4541)
 Author  : Soummil Goel
@@ -8,12 +8,12 @@ Seed    : 42
 
 Run
 ---
-    python prep/prepare_diabetes.py
+    python prep/prepare_diabetes130.py
 
 Outputs (written to data/, which is git-ignored)
 -------------------------------------------------
-    data/diabetes_clean.csv   - cleaned feature matrix (f1..fk) + target y
-    data/diabetes_split.json  - frozen 70/30 stratified split indices
+    data/diabetes130_clean.csv   - cleaned feature matrix (f1..fk) + target y
+    data/diabetes130_split.json  - frozen 70/30 stratified split indices
 """
 
 # ---------------------------------------------------------------------------
@@ -31,7 +31,7 @@ from sklearn.model_selection import train_test_split
 # ---------------------------------------------------------------------------
 # 1. Constants
 # ---------------------------------------------------------------------------
-NAME        = "diabetes"
+NAME        = "diabetes130"
 OPENML_ID   = 4541
 SEED        = 42
 TEST_SIZE   = 0.30
