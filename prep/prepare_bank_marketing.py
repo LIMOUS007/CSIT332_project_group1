@@ -12,6 +12,9 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 NAME = "bank_marketing"
 OPENML_ID = 1461
 SEED = 332
+TEST_SIZE = 0.30
+SAMPLE_SIZES = [50, 100, 200, 500, 1000, 2000]
+MIN_POSITIVES = 5  # Component B skips a cell with fewer positives than this
 
 print(f"Fetching {NAME} (OpenML ID {OPENML_ID})...")
 bunch = fetch_openml(data_id=OPENML_ID, as_frame=True, parser="auto")
@@ -28,7 +31,7 @@ if target_col != 'y':
 # columns, standardisation) uses pool rows only, so the frozen test rows never
 # influence the cleaned values. No rows are dropped after this.
 indices = np.arange(len(df))
-train_idx, test_idx = train_test_split(indices, test_size=0.30, random_state=SEED, stratify=df['y'].values)
+train_idx, test_idx = train_test_split(indices, test_size=TEST_SIZE, random_state=SEED, stratify=df['y'].values)
 
 # Drop V12 (duration): call length is only known after the call ends, so it leaks the outcome
 df = df.drop(columns=['V12'])
@@ -91,17 +94,36 @@ csv_path = DATA_DIR / f"{NAME}_clean.csv"
 clean_df.to_csv(csv_path, index=False)
 
 # 5. Save the stratified 70/30 split (computed right after target encoding)
-md5 =hashlib.md5(open(csv_path, 'rb').read()).hexdigest()
+csv_md5 = hashlib.md5(csv_path.read_bytes()).hexdigest()
+prevalence = float(y.mean())
+pool_prev = float(y[train_idx].mean())
+test_prev = float(y[test_idx].mean())
+assert abs(pool_prev - prevalence) < 0.005 and abs(test_prev - prevalence) < 0.005
+
+# Smallest sample size Component B can run: positives = round(n * prevalence) >= 5
+feasible = [n for n in SAMPLE_SIZES if round(n * prevalence) >= MIN_POSITIVES]
+min_n = feasible[0] if feasible else None
+
+# Same split-file fields as every other dataset in manifest.csv
 split_data = {
-    "name": NAME,
-    "seed": SEED,
-    "md5": md5,
-    "train_indices": train_idx.tolist(),
-    "test_indices": test_idx.tolist()
+    "dataset"   : NAME,
+    "openml_id" : OPENML_ID,
+    "seed"      : SEED,
+    "test_size" : TEST_SIZE,
+    "n_total"   : int(len(y)),
+    "n_pool"    : int(len(train_idx)),
+    "n_test"    : int(len(test_idx)),
+    "prevalence": float(round(prevalence, 6)),
+    "pool_prev" : float(round(pool_prev, 6)),
+    "test_prev" : float(round(test_prev, 6)),
+    "min_feasible_n_sub": min_n,
+    "csv_md5"   : csv_md5,
+    "pool_idx"  : sorted(train_idx.tolist()),
+    "test_idx"  : sorted(test_idx.tolist()),
 }
 
 with open(DATA_DIR / f"{NAME}_split.json", "w") as f:
-    json.dump(split_data, f)
+    json.dump(split_data, f, indent=2)
 
 print("=" * 60)
 print(f"SUCCESS: {NAME} processed.")

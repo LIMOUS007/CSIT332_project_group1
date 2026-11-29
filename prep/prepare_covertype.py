@@ -28,6 +28,8 @@ NAME = "covertype"
 OPENML_ID = 1596
 SEED = 332
 TEST_SIZE = 0.30
+SAMPLE_SIZES = [50, 100, 200, 500, 1000, 2000]
+MIN_POSITIVES = 5  # Component B skips a cell with fewer positives than this
 
 EXPECTED_ROWS = 581_012
 EXPECTED_FEATURES = 54
@@ -173,16 +175,30 @@ def main():
     assert abs(train_prevalence - prevalence) < 0.005
     assert abs(test_prevalence - prevalence) < 0.005
 
+    # Smallest sample size Component B can run: positives = round(n * prevalence) >= 5
+    feasible = [n for n in SAMPLE_SIZES if round(n * prevalence) >= MIN_POSITIVES]
+    min_n = feasible[0] if feasible else None
+
+    # Same split-file fields as every other dataset in manifest.csv
     split_data = {
-        "name": NAME,
+        "dataset": NAME,
+        "openml_id": OPENML_ID,
         "seed": SEED,
-        "md5": md5,
-        "train_indices": train_idx.tolist(),
-        "test_indices": test_idx.tolist(),
+        "test_size": TEST_SIZE,
+        "n_total": int(len(y)),
+        "n_pool": int(len(train_idx)),
+        "n_test": int(len(test_idx)),
+        "prevalence": float(round(prevalence, 6)),
+        "pool_prev": float(round(train_prevalence, 6)),
+        "test_prev": float(round(test_prevalence, 6)),
+        "min_feasible_n_sub": min_n,
+        "csv_md5": md5,
+        "pool_idx": sorted(train_idx.tolist()),
+        "test_idx": sorted(test_idx.tolist()),
     }
 
     with OUT_SPLIT.open("w") as f:
-        json.dump(split_data, f)
+        json.dump(split_data, f, indent=2)
 
     # 9. Report the actual output profile.
     print("\nSUCCESS: Covertype preparation completed.")

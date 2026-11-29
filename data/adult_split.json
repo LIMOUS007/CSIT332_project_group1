@@ -9,6 +9,7 @@
   "prevalence": 0.239282,
   "pool_prev": 0.239287,
   "test_prev": 0.239268,
+  "min_feasible_n_sub": 50,
   "csv_md5": "f4d5087d824677a47d3d509406535c18",
   "pool_idx": [
     0,

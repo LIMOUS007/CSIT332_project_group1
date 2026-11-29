@@ -36,6 +36,8 @@ NAME        = "adult"
 OPENML_ID   = 1590
 SEED        = 332
 TEST_SIZE   = 0.30
+SAMPLE_SIZES = [50, 100, 200, 500, 1000, 2000]
+MIN_POSITIVES = 5           # Component B skips a cell with fewer positives than this
 MISSING_CAP = 0.30          # drop columns exceeding this missing fraction
 DROP_COLS   = ["education-num"]   # documented duplicate – see docs/dataset_register.md
 
@@ -249,6 +251,11 @@ print(f"      Shape : {df_out.shape}  (rows x cols including y)")
 csv_md5 = hashlib.md5(OUT_CSV.read_bytes()).hexdigest()
 print(f"      MD5   : {csv_md5}")
 
+# Smallest sample size Component B can run: positives = round(n * prevalence) >= 5
+feasible = [n for n in SAMPLE_SIZES if round(n * prevalence) >= MIN_POSITIVES]
+min_n = feasible[0] if feasible else None
+print(f"      Smallest feasible n_sub (>= {MIN_POSITIVES} positives) : {min_n}")
+
 # ---------------------------------------------------------------------------
 # 12. Save the frozen split (computed in step 4)
 # ---------------------------------------------------------------------------
@@ -264,6 +271,7 @@ split_record = {
     "prevalence": float(round(prevalence, 6)),
     "pool_prev" : float(round(pool_prev,  6)),
     "test_prev" : float(round(test_prev,  6)),
+    "min_feasible_n_sub": min_n,
     "csv_md5"   : csv_md5,
     "pool_idx"  : sorted(pool_idx.tolist()),
     "test_idx"  : sorted(test_idx.tolist()),
