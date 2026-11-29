@@ -13,6 +13,16 @@ Every dataset is prepared by its own script in `prep/`, which writes:
 Each split seed is recorded per dataset in the table below and inside its
 `_split.json`.
 
+Every `_split.json` has the same fields: `dataset, openml_id, seed, test_size,
+n_total, n_pool, n_test, prevalence, pool_prev, test_prev, min_feasible_n_sub,
+csv_md5, pool_idx, test_idx`, with both index lists sorted. MiniBooNE adds
+`n_shipped` and `n_dropped_empty_rows`. In Week 3 the Bank Marketing and
+Covertype split files were rewritten from their old field names
+(`name, md5, train_indices, test_indices`) to these. Adult, Diabetes 130 and
+Kick gained `min_feasible_n_sub`. The rows in every pool and test set are
+unchanged, and so is every clean-CSV MD5; `check_dataset.ipynb` section 9
+checks all ten against `manifest.csv`.
+
 ## Shared pipeline
 
 All scripts follow the same steps, in this order:
@@ -170,8 +180,9 @@ because 468 empty rows, mostly negatives, are removed (see its section).
 
 # Week 3 datasets
 
-The five datasets below were assigned to Group 1 in Week 3 for low-prevalence
-coverage. They follow the same shared pipeline, all use split seed 42 (the seed of the Week 2 Diabetes and Kick scripts), and
+The five datasets below were assigned to Group 1 in Week 3 to extend coverage:
+two low-prevalence datasets (Porto Seguro 3.6%, APS Failure 1.8%) and three
+balanced-to-moderate ones (MiniBooNE 28.2%, Nomao 28.6%, Higgs 47.0%). They follow the same shared pipeline, all use split seed 42 (the seed of the Week 2 Diabetes and Kick scripts), and
 each `_split.json` also records `min_feasible_n_sub`.
 
 ---

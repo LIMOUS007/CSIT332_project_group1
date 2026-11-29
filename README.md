@@ -146,7 +146,7 @@ floats differently and change the MD5 even when the data is the same.
 
 ## Status
 
-Current stage: **Data preparation (Week 2)**
+Current stage: **Data preparation (Week 3)**
 
 - [x] 20 candidate datasets profiled and recorded in the dataset register
 - [ ] Register extended toward ~40 datasets varied in imbalance, dimensionality and separability
