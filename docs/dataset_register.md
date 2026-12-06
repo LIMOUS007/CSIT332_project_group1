@@ -23,6 +23,8 @@ The datasets are evaluated based on:
 
 ## Register
 
+Ten of these were prepared: Higgs, Porto Seguro, Covertype, MiniBooNE, Diabetes 130, APS Failure, Don't Get Kicked, Adult, Bank Marketing (bank-full) and Nomao. Their scripts, final shapes and MD5s are in [`manifest.csv`](../manifest.csv). The row and feature counts below are the shipped counts, profiled before cleaning.
+
 | Name | Source and URL | Rows | Features | Target and binarisation rule | Class prevalence | Missingness | Licence |
 |---|---|---|---|---|---|---|---|
 | Higgs | [OpenML 42769](https://www.openml.org/d/42769) | 1,000,000 | 28 | `target` - already binary. Positive = 0 (background) vs 1 (signal). | 0.4701 | None - 0 of 28 cols | Public / CC BY 4.0 - redistribution permitted |

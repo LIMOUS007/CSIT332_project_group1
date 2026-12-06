@@ -1,6 +1,7 @@
 # Exact versions the prep/ scripts ran with to produce the MD5s in manifest.csv.
 # Python 3.11.9, Windows 11 (10.0.26300). A different pandas/numpy version can
 # change float formatting in the clean CSV and therefore its MD5.
+# The Step 4 scripts in divergence/ use the same versions (no extra packages).
 numpy==2.4.6
 pandas==3.0.6
 scikit-learn==1.9.1

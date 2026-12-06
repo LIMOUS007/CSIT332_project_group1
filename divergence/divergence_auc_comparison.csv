@@ -1,0 +1,8 @@
+dataset_id,auc_logreg_G1,auc_logreg_G7,diff_logreg,auc_gb_G1,auc_gb_G7,diff_gb,better_G1,better_G7,same_order
+adult,0.903421,0.903492,-7.1e-05,0.92306,0.927929,-0.004869,gb,gb,True
+bank_marketing,0.764229,0.763539,0.00069,0.790938,0.792943,-0.002005,gb,gb,True
+porto_seguro,0.561626,0.603565,-0.041939,0.535744,0.618312,-0.082568,logreg,gb,False
+aps_failure,0.946348,0.933444,0.012904,0.985613,0.98398,0.001633,gb,gb,True
+miniboone,0.962592,0.963798,-0.001206,0.981752,0.980595,0.001157,gb,gb,True
+nomao,0.987302,0.988034,-0.000732,0.99402,0.994123,-0.000103,gb,gb,True
+higgs,0.683531,0.681086,0.002445,0.796928,0.794211,0.002717,gb,gb,True

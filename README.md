@@ -39,7 +39,7 @@ What we own: **datasets, the frozen split, the subsample generator, the truth ar
 ### 1. Datasets
 About 40 large real datasets, chosen to vary deliberately in class imbalance,
 dimensionality and separability. Each gets a written binarisation rule. The
-register so far (20 profiled) is in
+register (20 profiled, 10 prepared) is in
 [`docs/dataset_register.xlsx`](docs/dataset_register.xlsx) (table only), built
 from [`docs/dataset_register.md`](docs/dataset_register.md) (table plus notes).
 
@@ -75,7 +75,8 @@ results exist**, so no dataset can ever be dropped for being inconvenient.
 
 ## Dataset
 
-Dataset pool: 20 candidates profiled so far, target ~40. The full register with
+Dataset pool: 20 candidates profiled, 10 of them prepared (listed in
+[`manifest.csv`](manifest.csv)). The full register with
 source links, target/binarisation rules and quality flags is in
 [`docs/dataset_register.md`](docs/dataset_register.md).
 
@@ -96,12 +97,17 @@ The “Binary target, or a target with a stated binarisation rule” criterion w
   - `dataset_register.md` — candidate dataset table with sources and caveats
   - `dataset_register.xlsx` — the register table alone, for submission
     (rebuild with `python docs/build_register_xlsx.py` after editing the `.md`)
+  - `cleaning_decisions.md` — every cleaning decision, per dataset
 - `prep/` — one preparation script per dataset (`prepare_<name>.py`)
 - `data/` — prepared datasets. `<name>_clean.csv` is git-ignored (regenerate
   with the prep script); `<name>_split.json` (frozen 70/30 split) is committed
-- `docs/cleaning_decisions.md` — every cleaning decision, per dataset
-
-Folders for source code, tests and results will be added once that work starts.
+- `manifest.csv` — hand-over to Component B: one row per prepared dataset
+- `check_dataset.ipynb` — checks one prepared dataset (format, standardisation,
+  split, leakage); its section 9 checks all ten against `manifest.csv`
+- `requirements.txt` — the exact package versions behind the manifest MD5s
+- `divergence/` — Step 4 joint study with Group 7: how independent preparation
+  changed the seven datasets both groups prepared, and whether it changed the
+  AUC (see [`divergence/README.md`](divergence/README.md))
 
 ## Setup
 
@@ -137,6 +143,19 @@ prepared dataset with its `dataset_id`, script, source, final shape,
 prevalence, split file and seed, the MD5 of the clean CSV, and who prepared it.
 A rerun should reproduce that MD5 exactly.
 
+### Step 4: divergence study
+
+With the clean CSVs regenerated, run the AUC check on Group 1's versions of
+the seven shared datasets and rebuild the divergence table:
+
+```bash
+python divergence/run_auc.py --manifest manifest.csv --version G1
+python divergence/build_divergence_table.py
+```
+
+Details, including how Group 7 runs the same script on its versions, are in
+[`divergence/README.md`](divergence/README.md).
+
 ## Reproducibility
 
 The MD5s in `manifest.csv` were produced with Python 3.11.9 on Windows 11 and
@@ -144,16 +163,30 @@ the exact package versions in [`requirements.txt`](requirements.txt)
 (`pip install -r requirements.txt`). Other pandas / numpy versions can format
 floats differently and change the MD5 even when the data is the same.
 
+Checked on 6 December 2026 from a fresh copy of the repository with a new
+virtual environment built only from `requirements.txt`. All ten prep scripts
+reproduced their manifest MD5s, the split files were unchanged, and the Step 4
+outputs in `divergence/` came out byte-identical. Regenerating all ten datasets
+takes about 8.5 minutes on a 16-thread laptop once the OpenML files are cached.
+
 ## Status
 
-Current stage: **Data preparation (Week 3)**
+**Final (December 2026).** Component A's work for the project is complete.
 
 - [x] 20 candidate datasets profiled and recorded in the dataset register
-- [ ] Register extended toward ~40 datasets varied in imbalance, dimensionality and separability
-- [ ] Pre-registration of truth-arm thresholds
-- [ ] Frozen 70 / 30 split per dataset — 10 done (Week 2: Adult, Diabetes 130, Kick,
+- [x] Frozen 70 / 30 split per dataset — 10 datasets (Week 2: Adult, Diabetes 130, Kick,
       Bank Marketing, Covertype; Week 3: Porto Seguro, APS Failure, MiniBooNE, Nomao,
       Higgs; see [`docs/cleaning_decisions.md`](docs/cleaning_decisions.md))
 - [x] Hand-over manifest for Component B ([`manifest.csv`](manifest.csv))
-- [ ] Subsample generator (`dataset_id`, `n_sub`, `replicate_id`)
-- [ ] Truth arm run + learning-curve check
+- [x] Subsample generator and truth arm: implemented by Component B in its
+      pipeline ([rk4500/CSIT332-Component-B](https://github.com/rk4500/CSIT332-Component-B)),
+      with draws seeded from (`dataset_id`, `n_sub`, `replicate_id`) and truth on the frozen 30%
+- [x] Step 4: divergence table, AUC check and joint report with Group 7
+      ([`divergence/`](divergence/README.md))
+
+Not done, against the original Component A plan:
+- The register was not extended from 20 toward ~40 datasets. Ten datasets were
+  prepared (five in Week 2, five in Week 3).
+- No separate pre-registration document is in this repository. The truth-arm
+  thresholds (spread under ±0.005, learning-curve check) are applied in
+  Component B's pipeline.

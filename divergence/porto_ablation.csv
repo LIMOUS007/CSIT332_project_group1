@@ -1,0 +1,51 @@
+variant,calc,level,car11,features,seed_pool,auc_logreg,auc_gb
+G1 decisions,False,False,False,119,1,0.551641,0.544306
+G1 decisions,False,False,False,119,2,0.554404,0.562921
+G1 decisions,False,False,False,119,3,0.584972,0.577399
+G1 decisions,False,False,False,119,4,0.591627,0.59639
+G1 decisions,False,False,False,119,5,0.564752,0.519433
+G1 decisions,False,False,False,119,6,0.566226,0.577786
+G1 decisions,False,False,False,119,7,0.569605,0.569285
+G1 decisions,False,False,False,119,8,0.58101,0.551153
+G1 decisions,False,False,False,119,9,0.579324,0.588195
+G1 decisions,False,False,False,119,10,0.551699,0.556095
++ drop ps_calc_*,True,False,False,99,1,0.55165,0.544559
++ drop ps_calc_*,True,False,False,99,2,0.565136,0.574398
++ drop ps_calc_*,True,False,False,99,3,0.590234,0.570257
++ drop ps_calc_*,True,False,False,99,4,0.597514,0.586968
++ drop ps_calc_*,True,False,False,99,5,0.569957,0.560026
++ drop ps_calc_*,True,False,False,99,6,0.565998,0.588498
++ drop ps_calc_*,True,False,False,99,7,0.573758,0.579446
++ drop ps_calc_*,True,False,False,99,8,0.589146,0.564242
++ drop ps_calc_*,True,False,False,99,9,0.579151,0.564383
++ drop ps_calc_*,True,False,False,99,10,0.565045,0.555203
++ missing as level,False,True,False,126,1,0.559173,0.552033
++ missing as level,False,True,False,126,2,0.561788,0.560817
++ missing as level,False,True,False,126,3,0.592651,0.596308
++ missing as level,False,True,False,126,4,0.598111,0.587682
++ missing as level,False,True,False,126,5,0.576891,0.549868
++ missing as level,False,True,False,126,6,0.577748,0.573567
++ missing as level,False,True,False,126,7,0.582139,0.574844
++ missing as level,False,True,False,126,8,0.588246,0.564627
++ missing as level,False,True,False,126,9,0.58779,0.580731
++ missing as level,False,True,False,126,10,0.553972,0.571909
++ drop ps_car_11_cat,False,False,True,99,1,0.562339,0.552957
++ drop ps_car_11_cat,False,False,True,99,2,0.556315,0.567042
++ drop ps_car_11_cat,False,False,True,99,3,0.588539,0.582382
++ drop ps_car_11_cat,False,False,True,99,4,0.599184,0.575378
++ drop ps_car_11_cat,False,False,True,99,5,0.568492,0.523131
++ drop ps_car_11_cat,False,False,True,99,6,0.571851,0.577079
++ drop ps_car_11_cat,False,False,True,99,7,0.58493,0.586104
++ drop ps_car_11_cat,False,False,True,99,8,0.575111,0.5495
++ drop ps_car_11_cat,False,False,True,99,9,0.58123,0.558721
++ drop ps_car_11_cat,False,False,True,99,10,0.556842,0.57546
+all three (G7 decisions),True,True,True,86,1,0.570191,0.54917
+all three (G7 decisions),True,True,True,86,2,0.571007,0.579522
+all three (G7 decisions),True,True,True,86,3,0.603428,0.588034
+all three (G7 decisions),True,True,True,86,4,0.612867,0.595494
+all three (G7 decisions),True,True,True,86,5,0.587511,0.558292
+all three (G7 decisions),True,True,True,86,6,0.584984,0.577304
+all three (G7 decisions),True,True,True,86,7,0.604707,0.579083
+all three (G7 decisions),True,True,True,86,8,0.594067,0.571066
+all three (G7 decisions),True,True,True,86,9,0.588309,0.574076
+all three (G7 decisions),True,True,True,86,10,0.577751,0.571968
