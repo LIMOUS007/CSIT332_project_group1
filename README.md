@@ -28,7 +28,7 @@ Group 1 — **Component A, The Engine**
 | Soummil Goel | 240889 |
 | Sheikh Mohsin | 240341 |
 | Tejas Bhardwaj | 240324 |
-| Priyansha Arora | 240435 |
+| Priyansha Arora | 240325 |
 
 All four members work on Component A together.
 
